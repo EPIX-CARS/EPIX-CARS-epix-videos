@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{CAR_NAME}} {{YEAR}} — approval preview</title>
+<!-- EPIX CARS standard approval preview (approved format, Abdulla 16 Dec 2026; reference: Maybach GLS 600 https://claude.ai/artifact/8MakytWJAgdcELxKjqk1Mb).
+     Publish as an artifact with files: p/p01.jpg ... p/pNN.jpg (album pages in posting order) and reel.mp4 (1080p preview copy; 4K goes to GitHub videos/).
+     Replace every {{...}}. Keep layout, colours and section order exactly. -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;--bg:#0d0d0f;--ink:#f2f2f2;--gold:#d6b266}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:24px 16px}h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:.2em 0}h2{color:var(--gold);font-size:22px;margin-top:40px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+.top img,video{width:100%;border-radius:10px;display:block}.k{font-size:28px;color:var(--gold);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}figure{margin:0}figure img{width:100%;border-radius:8px;display:block}figcaption{font-size:13px;opacity:.75;padding-top:4px}
+pre{white-space:pre-wrap;background:#18181b;padding:16px;border-radius:10px;font:15px/1.5 Montserrat,sans-serif}table{border-collapse:collapse;width:100%}td{padding:8px;border-bottom:1px solid #2a2a2e}</style></head><body><main>
+<p>EPIX CARS · {{STATUS: waiting for Abdulla's approval · nothing is online}}</p>
+<h1>{{CAR_NAME}} {{YEAR}} · {{PRICE}} AED</h1>
+<div class="top"><img src="p/p01.jpg" alt="Cover page"><div><p class="k">{{N}} album pages + reel</p><p>{{BUILT}} · {{KM}} km · {{ACCIDENT_HISTORY}} · {{COLOURS}}. Price {{PRICE}} AED ({{PRICE_STATUS: suggested — waiting for approval / approved DATE}}).</p>
+<video src="reel.mp4" controls playsinline muted></video></div></div>
+<h2>Schedule (drafts in Metricool)</h2><table>
+<tr><td>Album · Facebook</td><td>{{DAY}} · 13:00</td></tr>
+<tr><td>Album · TikTok (photo post, auto music)</td><td>{{DAY}} · 18:00</td></tr>
+<tr><td>Album · Instagram</td><td>{{DAY}} · 20:30</td></tr>
+<tr><td>Reel · Instagram Reel · TikTok · Facebook Reel</td><td>{{NEXT_DAY}} · IG 19:00 · TikTok 20:00 · FB 21:00</td></tr></table>
+<h2>Caption (album, all three networks)</h2><pre>{{ALBUM_CAPTION}}</pre>
+<h2>Reel caption</h2><pre>{{REEL_CAPTION: same text, "Swipe through all N photos ➡️" → "Watch the full walkaround 🎬"}}</pre>
+<h2>All {{N}} pages, in posting order</h2><div class="grid">
+{{REPEAT for i=1..N:}}<figure><img src="p/p{{ii}}.jpg" alt="Page {{i}}" loading="lazy"><figcaption>{{i}}/{{N}} · FB · IG · TikTok</figcaption></figure>
+</div>
+</main></body></html>
