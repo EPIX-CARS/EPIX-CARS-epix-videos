@@ -30,8 +30,9 @@ For each car of your batch, in manifest order:
    blogId "7820661", timezone Asia/Dubai. Two posts per car, each covering all three networks
    (providers facebook, instagram, tiktok), draft false, autoPublish true:
    - **Album** at post_date + album_time (+04:00): media = the page raw URLs in order;
-     text = caption (exactly as in the manifest; only if it lacks or has different contact details,
-     make the contact lines `📲 WhatsApp 058 165 6000` and `✉️ sales@epixcars.com`);
+     text = caption exactly as in the manifest, EXCEPT the contact block: whatever WhatsApp/phone/
+     email/wa.me line(s) it has are replaced by exactly these two lines, in this order:
+     `📲 WhatsApp 058 165 6000` and `✉️ sales@epixcars.com` (keep the 📍 location line if present);
      facebookData {"type":"POST"}; instagramData {"type":"POST","isAiGenerated":false};
      tiktokData {"privacyOption":"PUBLIC_TO_EVERYONE","title":"<short car name> · <price> AED",
      "autoAddMusic":true,"photoCoverIndex":0}.
