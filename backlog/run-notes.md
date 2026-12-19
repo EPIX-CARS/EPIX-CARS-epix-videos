@@ -1,0 +1,1 @@
+- 2026-12-20 00:48 Dubai: Porsche 718 Boxster GTS TikTok album failed twice (19 Dec 18:00 and 19:05, TikTok error 40002). Retried as Metricool post 476303685 at 20 Dec 12:00 Dubai (same 20 photos/caption). TikTok video 471384852 published 19 Dec 18:30.
