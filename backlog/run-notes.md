@@ -5,3 +5,4 @@
 - 2026-12-20 Dubai: Abdulla chose MANUAL for the Boxster GTS TikTok album (he posts it himself from TikTok). Metricool post 476606710 left as ERROR; no more retries.
 - 2026-12-20 10:47 Dubai: Metricool connector needs reconnect (not loaded this run) -> could not verify CLA45S 10:00/10:30 posts or check empty days. Gmail: nothing new (G450D duplicate thread still waiting for Abdulla). X5 40d approval reminder due after 20 Dec 20:56. Push access OK. Told Abdulla in app.
 - 2026-12-20 12:46 Dubai: Metricool still needs reconnect (not loaded) -> could not verify posts or empty days. Gmail: nothing new (G450D duplicate thread still open). Push access OK. Abdulla already told at 10:47; no repeat message this run.
+- 2026-12-20 14:46 Dubai: Metricool still needs reconnect (not loaded) -> could not verify posts or empty days. Gmail: nothing new (G450D duplicate thread still open). Push access OK. Abdulla already told at 10:47; no repeat message this run.
