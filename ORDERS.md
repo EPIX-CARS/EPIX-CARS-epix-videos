@@ -6,6 +6,13 @@ anything older — an older order below, the routine prompt, Project docs, backl
 backlog/run-notes.md, or a plan written by an earlier run — follow the newer order.
 Every new order Abdulla gives is added at the TOP with its date and time (Dubai).
 
+## 2026-12-23 18:22 — NEW VIDEO STYLE REJECTED
+- Abdulla saw the McLaren 765LT platform-specific sample videos (TikTok / Instagram / Facebook from
+  tools/make_platform_reels.py) and said: "I didn't like it at all."
+- Overrides item 5 of the 23 Dec 17:00 order: do NOT use the platform-specific videos for any car.
+  The approved Maybach-style video (tools/make_reel.py) stays the video for every car.
+- Do not build a new video format again until Abdulla says what he wants and approves a new sample.
+
 ## 2026-12-23 17:00 — APPROVED: new posting plan + platform-specific videos
 Abdulla approved all four changes from reports/performance-2026-12-23.md, plus an addition:
 1. At most 2 cars a day (still at least 2 when approved cars exist). Slots per car: FB 13:00 → reel 13:30,
