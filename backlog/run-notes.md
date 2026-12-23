@@ -38,3 +38,4 @@
 - 2026-12-23 02:46 Dubai: Metricool still needs reconnect -> no post checks. Gmail: nothing new. Push OK. Abdulla told at 22 Dec 08:46 (next X5 + Metricool + empty-day reminder after 23 Dec 08:46); no message this run.
 - 2026-12-23 04:46 Dubai: Metricool still needs reconnect -> no post checks. Gmail: nothing new. Push OK. Abdulla told at 22 Dec 08:46 (next X5 + Metricool + empty-day reminder after 23 Dec 08:46); no message this run.
 - 2026-12-23 06:46 Dubai: Metricool still needs reconnect -> no post checks. Gmail: nothing new. Push OK. Abdulla told at 22 Dec 08:46 (next X5 + Metricool + empty-day reminder after 23 Dec 08:46); no message this run.
+- 2026-12-23 08:46 Dubai: Metricool still needs reconnect -> no post checks. Gmail: nothing new (G450D duplicate thread still open). Push OK. Sent 24h reminder in app: Metricool reconnect + X5 40d photos/Canva link + repo plan 23-26 Dec (3 cars/day incl. 25 Dec). Next reminder after 24 Dec 08:46.
