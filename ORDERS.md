@@ -6,6 +6,14 @@ anything older — an older order below, the routine prompt, Project docs, backl
 backlog/run-notes.md, or a plan written by an earlier run — follow the newer order.
 Every new order Abdulla gives is added at the TOP with its date and time (Dubai).
 
+## 2026-12-23 18:33 — KEEP THE MAYBACH-STYLE VIDEO
+- Abdulla saw the scheduled Ferrari Roma and Maybach GLS 600 videos and said: "Keep the videos like this.
+  I know it's not gonna generate a lot of views, but at least it's authentic."
+- The Maybach-style video (tools/make_reel.py: album pages over blurred background, ~2 s a page,
+  soft fades, slow zoom, ends on BOOK IT NOW) is THE video for every car on every platform.
+- Low views alone are not a reason to propose a new video format; weekly reports may report video
+  numbers but must not push a format change. Real phone footage from Abdulla is still welcome.
+
 ## 2026-12-23 18:22 — NEW VIDEO STYLE REJECTED
 - Abdulla saw the McLaren 765LT platform-specific sample videos (TikTok / Instagram / Facebook from
   tools/make_platform_reels.py) and said: "I didn't like it at all."
