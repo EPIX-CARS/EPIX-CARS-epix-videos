@@ -4,7 +4,7 @@ T=subprocess.run(['git','-C','/tmp/ev','show','HEAD:templates/approval-preview.h
 old={c['slug']:c for c in json.load(open('/tmp/old.json'))} if isinstance(json.load(open('/tmp/old.json')),list) else {c['slug']:c for c in json.load(open('/tmp/old.json'))['cars']}
 import sys
 for a in sys.argv[1:]:
-    d,day,nxt,title,year,built,hist,col=a.split('|'); C=json.load(open(f'/tmp/w/{d}/car.json')); n=len(C['order']); cap=re.sub(r'Swipe through all \d+ photos',f'Swipe through all {n} photos',old[C['slug']]['caption'])
+    d,day,nxt,title,year,built,hist,col=a.split('|'); C=json.load(open(f'/tmp/w/{d}/car.json')); n=len(C['order']); cap=re.sub(r'Swipe through all \d+ photos',f'Swipe through all {n} photos',old[C['slug']]['caption']); cap=re.sub(r'(?:📲 )?WhatsApp:? (?:058 165 6000|https://wa\.me/\d+)(?!\n✉️)','📲 WhatsApp 058 165 6000\n✉️ sales@epixcars.com',cap)
     rc=re.sub(r'Swipe through all \d+ photos ➡️','Watch the full walkaround 🎬',cap); O=f'/tmp/w/{d}/preview'; shutil.rmtree(O,ignore_errors=True); os.makedirs(O+'/p')
     for i in range(1,n+1): shutil.copy(f'/tmp/w/{d}/album/p{i:02d}.jpg',O+'/p')
     t=T[:T.index('<!-- EPIX')]+T[T.index('-->')+3:]

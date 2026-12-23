@@ -39,6 +39,13 @@ def load(k):
         x0,y0=np.maximum(q.min(0)-50,0); x1,y1=q.max(0)+50; s=a[y0:y1,x0:x1].copy(); mm=m[y0:y1,x0:x1]
         z=cv2.resize(s,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); f=cv2.inpaint(z,cv2.resize(mm,(z.shape[1],z.shape[0]),interpolation=cv2.INTER_NEAREST),7,cv2.INPAINT_TELEA)
         f=cv2.resize(f,(s.shape[1],s.shape[0]),interpolation=cv2.INTER_CUBIC); w=cv2.GaussianBlur(mm,(0,0),2)[...,None]/255.; a[y0:y1,x0:x1]=np.where(mm[...,None]>0,f,s*(1-w)+f*w).astype(np.uint8)
+    if c.get('wall'):                 # wall signs that touch the car: fill from the wall only, never from the car
+        H,W=a.shape[:2]; f=4; car=cv2.dilate((cv2.resize(np.array(Image.open(f'{D}/mask{k}.png').convert('L')),(W,H),interpolation=cv2.INTER_CUBIC)>60).astype(np.uint8),np.ones((3,3),np.uint8))
+        red=cv2.dilate(((a[...,0].astype(np.int16)-a[...,2])>18).astype(np.uint8),np.ones((13,13),np.uint8)); sgn=cv2.dilate(((a[...,0].astype(np.int16)-a[...,2])>22).astype(np.uint8),np.ones((15,15),np.uint8)); car=car*(1-sgn) if c.get('redsign') else car
+        for poly in c['wall']:
+            m=np.zeros((H,W),np.uint8); q=(np.float32(poly)*S).astype(np.int32); cv2.fillPoly(m,[q],1); x0,y0=np.maximum(q.min(0)-80,0); x1,y1=q.max(0)+80; s=a[y0:y1,x0:x1]; mm=m[y0:y1,x0:x1]; cc=car[y0:y1,x0:x1]
+            hole=cv2.dilate(np.maximum(np.maximum(mm,cc),red[y0:y1,x0:x1]*(1 if c.get('redsign') else 0)),np.ones((9,9),np.uint8)); z=cv2.resize(s,None,fx=1/f,fy=1/f,interpolation=cv2.INTER_AREA); hz=(cv2.resize(hole*255,(z.shape[1],z.shape[0]),interpolation=cv2.INTER_AREA)>0).astype(np.uint8)
+            r=cv2.GaussianBlur(cv2.inpaint(z,hz,9,cv2.INPAINT_TELEA),(0,0),3); r=cv2.resize(r,(s.shape[1],s.shape[0]),interpolation=cv2.INTER_CUBIC); w=cv2.GaussianBlur((mm*(1-cc)).astype(np.float32),(0,0),1.2)[...,None]; a[y0:y1,x0:x1]=(s*(1-w)+r*w).astype(np.uint8)
     for poly in c.get('blur',[]):
         q=(np.float32(poly)*S).astype(np.int32); x0,y0=np.maximum(q.min(0),0); x1,y1=np.minimum(q.max(0),[a.shape[1],a.shape[0]]); s=a[y0:y1,x0:x1]
         z=cv2.resize(cv2.resize(s,(4,3),interpolation=cv2.INTER_AREA),(x1-x0,y1-y0),interpolation=cv2.INTER_LINEAR)
@@ -64,13 +71,17 @@ def ext(k):
     return crop(np.clip(bg*(1-al)+car*al,0,255).astype(np.uint8),S,c)
 def det(k): a,S,c=load(k); return crop(a,S,c)
 def fit(a,w): h=round(a.shape[0]*w/a.shape[1]); return np.array(Image.fromarray(a).resize((w,h),Image.LANCZOS))
+def full(p,k,mx):      # 'fit': show the whole crop, narrower, instead of cutting the car
+    if C['photos'].get(str(k),{}).get('fit') and p.shape[0]>mx: return fit(p,int(p.shape[1]*mx/p.shape[0]))
+    return p
 def backdrop(p,k):
     H,W=p.shape[:2]; cw=min(W,int(H*.75)); s=p[:,(W-cw)//2:(W-cw)//2+cw]; s=cv2.GaussianBlur(cv2.resize(s,(PW//8,PH//8),interpolation=cv2.INTER_AREA),(0,0),7)
     b=cv2.resize(s,(PW,PH),interpolation=cv2.INTER_CUBIC).astype(np.float32); y=np.linspace(0,1,PH,dtype=np.float32)[:,None,None]
     return b*k*(.75+.25*np.exp(-((y-.5)/.35)**2))
 def band(bg,p,top,fade):
-    h=p.shape[0]; al=np.ones((h,1,1),np.float32); r=np.linspace(0,1,fade,dtype=np.float32)[:,None,None]; al[:fade]=r; al[-fade:]=r[::-1]
-    bg[top:top+h]=bg[top:top+h]*(1-al)+p*al; return top+h
+    h,w=p.shape[:2]; al=np.ones((h,w,1),np.float32); r=np.linspace(0,1,fade,dtype=np.float32)[:,None,None]; al[:fade]=r; al[-fade:]=r[::-1]
+    if w<PW: rx=np.linspace(0,1,90,dtype=np.float32)[None,:,None]; al[:,:90]*=rx; al[:,-90:]*=rx[:,::-1]
+    x=(PW-w)//2; bg[top:top+h,x:x+w]=bg[top:top+h,x:x+w]*(1-al)+p*al; return top+h
 def logo(width):
     p=PL.astype(np.float32); h,w=p.shape[:2]; c=p[int(h*.13):int(h*.87),int(w*.25):int(w*.75),:3]; a=np.clip((c.max(-1)-30)/120,0,1)
     im=Image.fromarray(np.dstack([np.clip(c/np.maximum(a[...,None],.001),0,255),a*255]).astype(np.uint8)); im=im.crop(im.getbbox()); return im.resize((width,int(im.height*width/im.width)),Image.LANCZOS)
@@ -93,8 +104,9 @@ def page(a):
     if kind=='cover': im=cover(k,n)
     else:
         p=fit(ext(k) if kind=='ext' or C['photos'].get(str(k),{}).get('ext') else det(k),PW)
+        p=full(p,k,1400 if kind=='cta' else 2040)
         if kind=='cta' and p.shape[0]>1400: o=int((p.shape[0]-1400)*C['photos'].get(str(k),{}).get('cy',.5)); p=p[o:o+1400]
-        if p.shape[0]>1900: o=int((p.shape[0]-1900)*C['photos'].get(str(k),{}).get('cy',.5)); p=p[o:o+1900]
+        if p.shape[0]>1900 and not C['photos'].get(str(k),{}).get('fit'): o=int((p.shape[0]-1900)*C['photos'].get(str(k),{}).get('cy',.5)); p=p[o:o+1900]
         h=p.shape[0]; top=max(480,(PH-h)//2-(40 if h<1800 else -20)) if kind!='cta' else 560
         if kind=='km': top=max(500,top-80)
         bg=backdrop(p,.55 if kind=='ext' else .32); band(bg,p,top,120 if kind=='ext' else 60); im,d=chrome(bg,i,n)
@@ -105,7 +117,7 @@ def page(a):
         else: footer(d)
     os.makedirs(f'{D}/album',exist_ok=True); im.save(f'{D}/album/p{i:02d}_master.jpg',quality=94,subsampling=0); im.resize((1080,1440),Image.LANCZOS).save(f'{D}/album/p{i:02d}.jpg',quality=95,subsampling=0)
 def cover(k,n):
-    e=ext(k); H=e.shape[0]; t,b=C.get('cover_cut',[.05,.90]); p=fit(e[int(H*t):int(H*b)],PW); h=p.shape[0]
+    e=ext(k); H=e.shape[0]; t,b=C.get('cover_cut',[.05,.90]); p=full(fit(e[int(H*t):int(H*b)],PW),k,1270); h=p.shape[0]
     if h>1380: o=int((h-1380)*C.get('cover_cy',.6)); p=p[o:o+1380]
     bg=backdrop(fit(e,PW),.5); end=band(bg,p,1700-p.shape[0] if p.shape[0]<1340 else 330,110)
     v=np.clip((np.arange(PH,dtype=np.float32)-end+110)/150,0,1)[:,None,None]*.45; bg*=1-v
