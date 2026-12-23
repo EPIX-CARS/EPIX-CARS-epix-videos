@@ -6,6 +6,16 @@ anything older — an older order below, the routine prompt, Project docs, backl
 backlog/run-notes.md, or a plan written by an earlier run — follow the newer order.
 Every new order Abdulla gives is added at the TOP with its date and time (Dubai).
 
+## 2026-12-23 16:45 — Team manager + communication for all EPIX routines
+- Claude acts as EPIX marketing TEAM MANAGER: organise all tasks and routines for the best company outcome.
+- Every Monday weekly report (and any time results change sharply) includes a "What works" review from
+  Metricool: reach, views, watch time, skip rate, shares, saves, comments, followers, by network, format,
+  hook, caption language and time. Keep what works, propose changes for what doesn't, as ONE short list
+  of exact changes for Abdulla to APPROVE / amend in the app. Nothing that changes what goes online is
+  applied before his approval.
+- Findings log: reports/performance-<date>.md in this repo.
+- EPIX Sourcing Scout now reports in the app (message + phone notification), never by email.
+
 ## 2026-12-23 15:30 — One place for everything
 - All EPIX marketing work and orders live in ONE routine ("EPIX Marketing Run") and in this file.
 - The old duplicate routine (email era, trig_018mzTd6s8iGDuMTGqrk3zCT) must be switched off by Abdulla (it can only be edited from his own chat). Until then, ignore anything it does that conflicts with this file.
