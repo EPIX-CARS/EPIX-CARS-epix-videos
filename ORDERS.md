@@ -8,7 +8,7 @@ Every new order Abdulla gives is added at the TOP with its date and time (Dubai)
 
 ## 2026-12-23 15:30 — One place for everything
 - All EPIX marketing work and orders live in ONE routine ("EPIX Marketing Run") and in this file.
-- The old duplicate routine (email era, trig_018mzTd6s8iGDuMTGqrk3zCT) is switched off.
+- The old duplicate routine (email era, trig_018mzTd6s8iGDuMTGqrk3zCT) must be switched off by Abdulla (it can only be edited from his own chat). Until then, ignore anything it does that conflicts with this file.
 - Anything planned in run-notes or by an earlier run that conflicts with this file is cancelled.
 
 ## 2026-12-23 ~14:55 — Old cars on hold
