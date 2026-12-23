@@ -6,6 +6,29 @@ anything older — an older order below, the routine prompt, Project docs, backl
 backlog/run-notes.md, or a plan written by an earlier run — follow the newer order.
 Every new order Abdulla gives is added at the TOP with its date and time (Dubai).
 
+## 2026-12-23 17:00 — APPROVED: new posting plan + platform-specific videos
+Abdulla approved all four changes from reports/performance-2026-12-23.md, plus an addition:
+1. At most 2 cars a day (still at least 2 when approved cars exist). Slots per car: FB 13:00 → reel 13:30,
+   TikTok 18:00 → video 18:30, IG 20:30 → reel 21:00. Second car of a day: FB 10:00/10:30, TikTok 15:00/15:30,
+   IG 22:00/22:30.
+2. New video opening: first 1-2 s = best shot of the whole car + big text (km or price). Short videos.
+   Ask Abdulla for a 15-30 s phone video with every new car (real footage won before).
+3. First caption line: "<car> للبيع في الإمارات" + one hard number.
+4. ONE small paid ad test: send one exact ad proposal (car, platform, budget, days, audience) for APPROVE.
+   No money is spent without his APPROVE.
+5. PLATFORM-SPECIFIC VIDEOS (addition): every car gets three DIFFERENT videos, built with
+   tools/make_platform_reels.py (facts JSON in reels/facts/<slug>.json):
+   - TikTok: ~8-12 s, punch-in hook with a number in second 1, fast cuts with whip/flash, Arabic search
+     line, loops back to the first shot. Post with TikTok sound / autoAddMusic.
+   - Instagram Reel: ~12 s cinematic, hook text 2 s, smooth moves, one point at a time, price + BOOK IT NOW
+     at the end. Attach a trending track via Metricool instagramData.audioConfiguration (audioId = search term).
+   - Facebook Reel: ~18 s sound-off story, whole album pages, burned-in 2-line captions, ends on BOOK IT NOW.
+   The style rotates per car (seeded by slug) so no two cars look the same. Watch the results weekly and keep
+   what wins. Videos exported silent on purpose: music comes from each platform's licensed library.
+   The video format itself (sample: McLaren 765LT) waits for Abdulla's "APPROVE VIDEOS" before going live;
+   until then the approved Maybach-style video stays in use.
+   This replaces the single Maybach-style video for all three platforms once approved.
+
 ## 2026-12-23 16:45 — Team manager + communication for all EPIX routines
 - Claude acts as EPIX marketing TEAM MANAGER: organise all tasks and routines for the best company outcome.
 - Every Monday weekly report (and any time results change sharply) includes a "What works" review from
