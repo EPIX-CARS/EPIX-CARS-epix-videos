@@ -6,6 +6,13 @@ anything older — an older order below, the routine prompt, Project docs, backl
 backlog/run-notes.md, or a plan written by an earlier run — follow the newer order.
 Every new order Abdulla gives is added at the TOP with its date and time (Dubai).
 
+## 2026-12-24 ~16:50 — BMW X5 40d APPROVED, moved earlier
+- Abdulla (in app): "and move it earlier" + "approve all" -> BMW X5 40d M Sport 2026 (440,000 AED) approved.
+- Overrides the 23 Dec hold line "BMW X5 40d drafts (2 Jan 22:00/22:30) stay drafts until he approves".
+- Scheduled Fri 25 Dec as the second car of the day: FB album 10:00 (484157194) -> FB reel 10:30 (484157217),
+  TikTok album 15:00 (484157235) -> video 15:30 (484157255), IG album 22:00 (484157279) -> reel 22:30 (484157302).
+- "Approve all" for the 16 paused remakes is NOT applied yet: asked Abdulla which cars (hold order stays until he names them).
+
 ## 2026-12-23 18:33 — KEEP THE MAYBACH-STYLE VIDEO
 - Abdulla saw the scheduled Ferrari Roma and Maybach GLS 600 videos and said: "Keep the videos like this.
   I know it's not gonna generate a lot of views, but at least it's authentic."
